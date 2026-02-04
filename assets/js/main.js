@@ -213,13 +213,15 @@ const translations = {
     "contact.copy":
       "Open to gameplay programming roles and collaborations. Reach out and I'll reply quickly.",
     "contact.email": "Email",
-    "contact.phone": "Phone",
+    "contact.phoneFr": "Phone (France)",
+    "contact.phoneLb": "Phone (Lebanon)",
+    "contact.whatsapp": "WhatsApp",
     "contact.github": "GitHub",
     "contact.linkedin": "LinkedIn",
     "contact.copyBtn": "Copy",
     "contact.copySuccess": "Copied!",
     "footer.name": "Carl Van Hoorebeke - Software Developer",
-    "footer.location": "Based in France - open to opportunities",
+    "footer.location": "Open to opportunities",
     backToTop: "Top",
     "modal.close": "Close",
     "modal.built": "What I built",
@@ -446,13 +448,15 @@ const translations = {
     "contact.copy":
       "Ouvert aux rôles de gameplay programming et aux collaborations. Écrivez-moi, je répondrai rapidement.",
     "contact.email": "Email",
-    "contact.phone": "Téléphone",
+    "contact.phoneFr": "Téléphone (France)",
+    "contact.phoneLb": "Téléphone (Liban)",
+    "contact.whatsapp": "WhatsApp",
     "contact.github": "GitHub",
     "contact.linkedin": "LinkedIn",
     "contact.copyBtn": "Copier",
     "contact.copySuccess": "Copié !",
     "footer.name": "Carl Van Hoorebeke - Développeur logiciel",
-    "footer.location": "Basé en France - ouvert aux opportunités",
+    "footer.location": "Ouvert aux opportunités",
     backToTop: "Haut",
     "modal.close": "Fermer",
     "modal.built": "Ce que j'ai construit",
@@ -744,15 +748,15 @@ if (emailEl) {
   }
 }
 
-const phoneEl = document.querySelector("[data-phone]");
-if (phoneEl) {
+const phoneEls = document.querySelectorAll("[data-phone]");
+phoneEls.forEach((phoneEl) => {
   const display = phoneEl.getAttribute("data-value");
   const tel = phoneEl.getAttribute("data-tel");
   if (display && tel) {
     phoneEl.textContent = display;
     phoneEl.setAttribute("href", `tel:${tel}`);
   }
-}
+});
 
 const copyButtons = document.querySelectorAll(".copy-btn[data-copy]");
 copyButtons.forEach((button) => {
